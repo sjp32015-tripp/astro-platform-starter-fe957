@@ -1,10 +1,18 @@
+/* Creepster font for drippy/fluid effect on titles */
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap');
+
 @import 'tailwindcss';
 
 @theme {
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --color-primary: #f67280;
-    --color-primary-content: #101828;
-    --color-complementary: #355c7d;
+    --font-display: 'Creepster', cursive;
+    --color-primary: #8b5cf6;
+    --color-primary-content: #ffffff;
+    --color-complementary: #0a0a0f;
+    --color-accent: #a855f7;
+    --color-dark-bg: #0f0f14;
+    --color-dark-surface: #1a1a24;
+    --color-dark-border: #2a2a3a;
     --background-image-noise: linear-gradient(
             to bottom,
             color-mix(in oklab, var(--color-gray-950) 0%, transparent),
@@ -74,5 +82,38 @@
         --btn-font-size: 1.125rem;
         --btn-px: 1.5rem;
         --btn-py: 1.125rem;
+    }
+
+    /* Drippy/fluid title styling */
+    .title-drippy {
+        font-family: 'Creepster', cursive;
+        @apply text-5xl sm:text-7xl md:text-8xl tracking-wider;
+        background: linear-gradient(180deg, #8b5cf6 0%, #a855f7 50%, #6b21a8 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 0 0 40px rgba(139, 92, 246, 0.5);
+        filter: drop-shadow(0 4px 8px rgba(139, 92, 246, 0.3));
+    }
+
+    /* Section styling */
+    .section {
+        @apply py-16 sm:py-24;
+    }
+
+    .section-title {
+        font-family: 'Creepster', cursive;
+        @apply text-3xl sm:text-4xl md:text-5xl mb-8 text-primary tracking-wide;
+    }
+
+    .card {
+        @apply p-6 sm:p-8 rounded-xl border border-dark-border;
+        background: linear-gradient(135deg, rgba(26, 26, 36, 0.8) 0%, rgba(15, 15, 20, 0.9) 100%);
+        backdrop-filter: blur(10px);
+    }
+
+    .video-card {
+        @apply aspect-video w-full rounded-xl overflow-hidden border border-dark-border;
+        background: var(--color-dark-surface);
     }
 }
